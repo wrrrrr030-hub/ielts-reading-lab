@@ -1,0 +1,8 @@
+
+.lab-mark[data-inline-note]::after{content:attr(data-inline-note);display:inline;font-family:inherit;font-size:.78em;font-weight:450;color:#52667e;background:#f1f4f8;border:1px solid #dce4ee;border-radius:4px;margin:0 4px 0 5px;padding:1px 5px;white-space:normal;overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone;vertical-align:baseline;cursor:pointer;text-decoration:none}
+.paper.hide-inline-notes .lab-mark[data-inline-note]::after{display:none}
+.reader-layout .toc .lab-notebook{margin-top:18px;border-top:1px solid #d8e0e9;padding-top:12px;max-height:none;background:transparent;overflow:visible}
+.lab-notebook summary{cursor:pointer;font-size:13px;font-weight:650;color:#244c71;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.lab-notebook summary::-webkit-details-marker{display:none}.lab-notebook summary::after{content:'⌄';color:#64748b}.lab-notebook:not([open]) summary::after{content:'›'}
+.lab-notebook .lab-nb-item{padding:10px 0;border-bottom:1px solid #e1e7ef;display:grid;gap:4px;min-width:0}.lab-nb-item .lab-nb-quote{font-size:12px;line-height:1.5;color:#244c71;font-weight:650;border:0;background:transparent;padding:0;text-align:left;overflow-wrap:anywhere}.lab-nb-item .lab-nb-note{font-size:12px;line-height:1.6;color:#526478;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.lab-nb-item .lab-nb-edit{font-size:11px;padding:2px 5px;justify-self:start}.lab-nb-empty{color:#718096;font-size:12px;margin:8px 0}.lab-nb-toggle{font-size:12px;padding:4px 7px;margin:10px 0 0;max-width:100%;text-align:left}.lab-nb-flash{outline:2px solid #789ab9;outline-offset:3px}
+@media print{.lab-mark[data-inline-note]::after{color:#333;background:none;border:0}}

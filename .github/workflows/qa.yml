@@ -1,0 +1,26 @@
+name: Reading Lab QA
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Feature contracts and training regressions
+        run: |
+          find src -name '*.js' -exec node --check {} \;
+          node tests/feature-contract.test.cjs
+          node tests/training-v18.test.mjs
+      - name: Install development-only browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.52.0
+          npx playwright install --with-deps chromium
+      - name: Local-only browser and history compatibility tests
+        run: |
+          python3 -m http.server 8768 --bind 127.0.0.1 &
+          node tests/browser-test.cjs

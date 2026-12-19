@@ -1,0 +1,1 @@
+ (async()=>{try{let r=indexedDB.open('IELTSReadingLabFree',1);r.onupgradeneeded=()=>r.result.createObjectStore('reviews',{keyPath:'id'});db=await req(r);await refresh();await migrateRecords();home()}catch(e){$('status').textContent='存储不可用';$('work').textContent='无法打开本地数据库。请使用正常浏览窗口打开 HTML 文件：'+e.message}})();

@@ -2,15 +2,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
-const js=html.split('<script>')[1].split('</script>')[0];
-new vm.Script(js);
-const ext=js.slice(js.indexOf('/* V18: training workspace'),js.indexOf('const klPrevScope='));
+const scripts=[...html.matchAll(/<script src="(src\/[^"]+)"/g)].map(m=>m[1]);
+const js=scripts.map(p=>fs.readFileSync(p,'utf8')).join('\n');
+for(const p of scripts)new vm.Script(fs.readFileSync(p,'utf8'));
+const ext=fs.readFileSync('src/features/training.js','utf8');
 assert.ok(ext.includes('function v18Rate'));
 const baseHeaders=['学习概览','全部文章','跨文章知识库','训练中心','笔记本','错题库','词汇库','同义替换库','长难句库','专项训练','备份全部档案'];
 for(let n of baseHeaders)assert.ok(html.includes(n));
-assert.ok(html.includes("indexedDB.open('IELTSReadingLabFree',1)"));
-assert.ok(html.includes("createObjectStore('reviews',{keyPath:'id'})"));
-assert.ok(html.includes('v18ReturnTraining'));
+assert.ok(js.includes("indexedDB.open('IELTSReadingLabFree',1)"));
+assert.ok(js.includes("createObjectStore('reviews',{keyPath:'id'})"));
+assert.ok(js.includes('v18ReturnTraining'));
 const kv=new Map(),fields=new Map();
 function element(){return {value:'all',selectedOptions:[{textContent:'全部日期'}],innerHTML:'',textContent:'',querySelectorAll:()=>[],setAttribute(){},isConnected:true};}
 function $(id){if(!fields.has(id))fields.set(id,element());return fields.get(id)}
