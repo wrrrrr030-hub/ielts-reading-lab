@@ -8,6 +8,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -24,3 +26,5 @@ jobs:
         run: |
           python3 -m http.server 8768 --bind 127.0.0.1 &
           node tests/browser-test.cjs
+          git show 98e24b6426a364118ffcbe81865445c350a4f4a8:index.html > /tmp/reading-pre-refactor.html
+          LEGACY_READING_HTML=/tmp/reading-pre-refactor.html node tests/upgrade-browser.cjs
