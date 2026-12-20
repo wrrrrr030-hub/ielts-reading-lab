@@ -45,7 +45,7 @@ Reading Lab turns scattered passages, answer explanations and vocabulary notes i
 - Browser IndexedDB：文章历史、批注和练习记录本地保存；训练草稿使用浏览器本地存储。
 - GitHub Pages 静态托管，无运行时构建或付费 API 依赖。AI 由学习者在外部使用，应用不会替你自动生成复盘。
 
-[Architecture](ARCHITECTURE.md) · [Maintenance rules](AGENTS.md) · [Previous README](https://github.com/wrrrrr030-hub/ielts-reading-lab/blob/d80383d6719f82d17d2f863c8bfaedd08dd446cf/README.md)
+[Architecture](docs/ARCHITECTURE.md) · [Maintenance rules](AGENTS.md) · [Previous README](https://github.com/wrrrrr030-hub/ielts-reading-lab/blob/d80383d6719f82d17d2f863c8bfaedd08dd446cf/README.md)
 
 <details>
 <summary><strong>Local development & testing · 本地开发与测试</strong></summary>

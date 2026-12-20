@@ -12,3 +12,6 @@ The original classic-script global scope and effective declarations remain where
 Run node tests/feature-contract.test.cjs and node tests/training-v18.test.mjs. The independent model/component tests check historical fixture fields and escaping. Training regression uses VM/storage stubs and checks ten groups including unrelated record preservation, progress and duplicate submission. CI also runs an isolated Chromium browser smoke test with synthetic historical IndexedDB data at desktop/mobile widths. Real-device and all feature-path acceptance must precede release.
 
 Release regression also loads the pinned pre-refactor production HTML from Git history and the candidate on the same isolated browser origin. It checks that historic and newly completed rows remain exact across startup, including a later write from the previous runtime. The previous runtime did not implement stale same-record edit rejection; do not simultaneously edit the same article in old and new tabs during rollout. Complete and save the active edit, export a backup and refresh once.
+
+## Repository layout
+The root contains the static entry point and maintenance files. Source, styles, documentation and tests live in `src/`, `styles/`, `docs/` and `tests/`. The GitHub Pages runtime paths are intentionally unchanged.
