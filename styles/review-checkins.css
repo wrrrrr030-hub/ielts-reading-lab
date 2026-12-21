@@ -1,0 +1,90 @@
+/* Article review activity, separate from practice scores and exercise times. */
+.rv-hub{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:12px;margin:16px 0}
+.dashboard .rv-hub>section{margin:0;min-width:0}
+.rv-hub>section+section{display:flex;flex-direction:column;align-items:flex-start}
+.rv-hub .section-heading{width:100%;align-items:center;margin-bottom:6px}
+.rv-hub .muted{font-size:13px;color:#5e7183;margin:0 0 12px}
+.rv-hub #klHomeTrain{margin-top:auto;font-size:13px;padding:6px 12px}
+#reviewWeek{display:flex;flex-direction:column}
+.rv-week-heading,.rv-heading,.rv-event,.rv-history-top,#reviewBar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rv-week-heading h3,.rv-heading h3{margin:0}
+.rv-week-heading button,.rv-last,.rv-link,.rv-event button{color:var(--blue);font-size:13px;padding:4px 0;border:0;background:transparent}
+.rv-week-heading button:hover,.rv-link:hover,.rv-event button:hover,.rv-last:hover{text-decoration:underline}
+.rv-week-heading span{margin-left:3px;font-size:15px;line-height:1}
+.rv-week-summary{color:#596e82;font-size:13px;margin:5px 0 12px}
+.rv-week-summary b{color:var(--ink);font-weight:600}
+.rv-week-summary i{font-style:normal;margin:0 7px}
+.rv-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:auto}
+.rv-days button{padding:4px 0 6px;border:1px solid transparent;display:grid;justify-items:center;gap:5px;background:#f6f8fa;border-radius:8px}
+.rv-days small{color:#52677d;font-size:12px;line-height:1.5}
+.rv-days span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:white;border:1px solid #d7e0e9;color:white}
+.rv-days .rv-done{background:#e8f3f0}
+.rv-days .rv-done span{background:#307560;border-color:#307560}
+.rv-days .rv-today{border-color:#7494b5}
+.rv-days .rv-today small{color:var(--blue);font-weight:650}
+.rv-days button:hover{border-color:var(--blue)}
+#reviewFilter{width:auto;max-width:100%;font:inherit;font-size:13px;background:#fff;color:#415d73;border:1px solid #dce3eb;border-radius:6px;padding:6px 8px}
+.archive-panel .article-table td:first-child{width:35%}
+.archive-panel .article-table .memo-cell{width:20%}
+.archive-panel .article-table .review-cell{padding-block:4px}
+.article-table .review-entry{font-weight:400;font-size:13px;min-height:34px;color:#49637d}
+.review-entry b,.rv-actions button{display:inline-flex;align-items:center;gap:4px}
+.review-entry b{font-size:13px;color:var(--blue);font-weight:600}
+.review-entry b:has(svg){color:#266953}
+.review-entry small,.rv-last small{display:block;color:#64778b;font-size:12px;line-height:1.5}
+#reviewBar{flex-wrap:wrap;margin:-6px 0 20px;padding:0 0 12px;border-bottom:1px solid #e3eaf1}
+.rv-last{font-size:14px;text-align:left}
+.rv-last small{margin-top:3px}
+.rv-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.rv-actions button{font-size:13px;padding:6px 10px;border-color:var(--rule);font-variant-numeric:tabular-nums}
+.rv-actions button.primary{border-color:var(--blue)}
+.rv-actions button.primary:hover,#reviewDialog button.primary:hover{background:#163c60}
+.rv-actions [data-rv=timer][aria-pressed=true]{border-color:#8eb7aa;color:#266953;background:#eef7f3}
+.rv-actions [data-rv=reset]{color:#67778a;border:0;padding:6px}
+.paper>.rv-actions{margin-top:28px;border-top:1px solid var(--rule);padding-top:18px;justify-content:flex-end}
+#reviewDialog{width:min(490px,94vw);max-height:88dvh;border:1px solid var(--rule);border-radius:13px;background:white;color:var(--ink);box-shadow:0 16px 60px #13294130;padding:22px 24px;overscroll-behavior:contain}
+#reviewDialog::backdrop{background:#142d4659}
+.rv-heading h3{font-size:19px}
+.rv-heading button{color:#64778b;font-size:23px;line-height:1;width:32px;height:32px;border:none;padding:0}
+.rv-sub{margin:3px 0 16px;color:#536b82;font-size:13px;overflow-wrap:anywhere}
+.rv-reminder{background:#fff8e9;border-left:3px solid #dbb569;border-radius:3px;color:#674d20;font-size:13px;padding:9px 12px;margin-bottom:14px}
+.rv-reminder p{margin:2px 0 0;white-space:pre-wrap;max-height:6em;overflow:auto;overflow-wrap:anywhere}
+#reviewForm label,#reviewForm legend{font-weight:600;font-size:14px;display:block;padding:0;margin-bottom:6px}
+#reviewForm input,#reviewForm textarea{display:block;padding:8px 10px;min-width:0;max-width:100%;border-color:#c9d6e1;color:#20374d;line-height:1.55}
+#reviewForm textarea{min-height:78px;resize:vertical}
+#reviewForm fieldset{border:0;padding:0;margin:14px 0;min-width:0}
+#reviewForm small,#reviewDialog>small{color:#62758a;font-weight:400;font-size:12px}
+.rv-duration,.rv-buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#40586f;font-size:14px}
+.rv-duration input{width:82px;font-variant-numeric:tabular-nums}
+.rv-buttons{justify-content:flex-end;margin-top:20px}
+.rv-buttons button,.rv-history-top button{font-size:14px;padding:7px 13px}
+.rv-buttons .danger{margin-right:auto;padding-inline:0;border:0}
+#rvError{font-size:13px;color:#9c3440;margin-bottom:0}
+.rv-history-top{font-size:14px;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--rule)}
+.rv-timeline{list-style:none;padding:0;margin:0;max-height:51dvh;overflow:auto;overscroll-behavior:contain}
+.rv-timeline li{padding:12px 3px;border-bottom:1px solid #e5ebf0}
+.rv-timeline li:last-child{border:none}
+.rv-timeline .rv-link{font-size:14px;font-weight:600;text-align:left;overflow-wrap:anywhere}
+.rv-timeline p{margin:5px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-event{font-size:14px;font-variant-numeric:tabular-nums}
+.rv-event span{margin-left:12px;font-size:12px;color:#5c7286;display:inline-block}
+.rv-event button{flex-shrink:0;padding-inline:3px}
+#reviewNotice:not(:empty){position:fixed;z-index:110;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#214c40;color:white;box-shadow:0 3px 12px #1b34462e;border-radius:8px;padding:9px 16px;font-size:14px;pointer-events:none}
+@media(max-width:1120px){
+  .rv-hub{grid-template-columns:1fr}
+  .archive-panel .article-table tbody td.review-cell{margin-left:auto}
+  .article-table .review-entry{display:flex;align-items:center;gap:6px}
+}
+@media(max-width:740px){
+  #reviewDialog{padding:16px}
+  #reviewForm input,#reviewForm textarea{font-size:16px}
+  .rv-days{gap:3px}
+  .rv-days small{font-size:11px}
+  .dashboard #reviewWeek{padding:14px}
+  .rv-week-summary{font-size:12px}
+  .rv-week-summary i{margin-inline:4px}
+  .archive-panel .section-heading .memo-filter{margin-right:auto}
+  .archive-panel .section-heading #reviewFilter{font-size:12px;padding:5px 4px}
+  .rv-actions button{padding:7px 9px}
+}
+@media print{#reviewBar,.rv-actions,#reviewDialog,#reviewNotice,#reviewFilter{display:none!important}}
