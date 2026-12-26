@@ -1,0 +1,36 @@
+name: Isolated portfolio screenshots
+on:
+  push:
+    branches: ['qa/portfolio-screenshots-20261226']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.52.0
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Run regression and capture actual application screens
+        run: |
+          python3 -m http.server 8768 --bind 127.0.0.1 > /tmp/portfolio-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          mkdir -p /tmp/portfolio-screens
+          node tests/feature-contract.test.cjs
+          node tests/training-v18.test.mjs
+          node tests/browser-test.cjs
+          RUN_OUT=/tmp/portfolio-screens node tests/portfolio-capture.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isolated-portfolio-screens
+          path: /tmp/portfolio-screens/*.png
+          retention-days: 7
+          if-no-files-found: error
