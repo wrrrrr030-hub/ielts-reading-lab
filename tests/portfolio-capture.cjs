@@ -4,7 +4,7 @@ const original={"title":"社区种子图书馆（原创演示）｜A Community S
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
- const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,locale:'zh-CN',timezoneId:'Asia/Singapore',serviceWorkers:'block'});
+ const context=await browser.newContext({viewport:{width:1440,height:1250},deviceScaleFactor:1,locale:'zh-CN',timezoneId:'Asia/Singapore',serviceWorkers:'block'});
  const page=await context.newPage(),errors=[],blocked=[];
  page.on('pageerror',e=>errors.push(e.message));
  await context.route('**/*',route=>{if(route.request().url().startsWith('http://127.0.0.1:8768/'))return route.continue();blocked.push(route.request().url());return route.abort()});
@@ -20,13 +20,13 @@ const original={"title":"社区种子图书馆（原创演示）｜A Community S
  await page.click('#evidenceBack');assert(await page.locator('[data-q="2"]').isVisible()); 
  await page.click('[data-view="knowledge"]');await page.click('[data-kl-tab="pairs"]');assert.match(await page.locator('#klResults').innerText(),/optional/);await shot('reading-knowledge');
  assert.deepEqual(await read(),original);
- await page.click('[data-view="kltraining"]');await page.click('[data-v18-mode="recall"]');await page.selectOption('#v18Direction','forward');await page.selectOption('#v18Range','all');await page.selectOption('#v18Qty','5');await page.click('#v18Start');
+ await page.click('[data-view="kltraining"]');await page.click('[data-v18-mode="recall"]');await page.selectOption('#v18Direction','forward');await page.selectOption('#v18Range','all');await page.selectOption('#v18Qty','5');await shot('reading-training-setup');await page.click('#v18Start');
  await page.waitForSelector('#v18Reveal');await page.fill('#v18Response','not compulsory');await page.click('#v18Reveal');await page.waitForSelector('.v18-answer');await shot('reading-recall');
  await page.click('[data-v18-rate="uncertain"]');await page.waitForSelector('#v18Reveal');
  while(await page.locator('#v18Reveal').count()){await page.click('#v18Reveal');await page.click('[data-v18-rate="good"]');await page.waitForFunction(()=>!document.querySelector('.v18-answer')||!!document.querySelector('#v18Retry'))}
- await page.waitForSelector('#v18Retry');await shot('reading-summary');
+ await page.waitForSelector('#v18Retry');await page.evaluate(()=>window.scrollTo(0,0));await shot('reading-summary');
  const final=await read();assert(final.knowledgePractice.length>0);assert.deepEqual({...final,knowledgePractice:[]},original);
- await page.reload();assert.deepEqual(await read(),final);
+ await page.reload();await page.getByText('本地数据库 · 1 篇文章 · 0 份综合资料',{exact:true}).waitFor();assert.deepEqual(await read(),final);
  assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
  console.log('PASS: actual archive, Q2 evidence jump and return, cross-article paraphrase index, recall and self-rating, persisted training; original record unchanged except isolated practice metadata; no remote requests or page errors.');
  }finally{await browser.close()}
