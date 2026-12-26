@@ -6,7 +6,7 @@
 
 <p align="center"><strong><a href="https://wrrrrr030-hub.github.io/ielts-reading-lab/">Open app ↗</a></strong> &nbsp;·&nbsp; <a href="https://github.com/wrrrrr030-hub/wrrrrr030-hub/blob/main/reading-lab-guide.md">User guide / 使用指南</a> &nbsp;·&nbsp; <a href="https://github.com/wrrrrr030-hub/">Developer profile</a></p>
 
-<p align="center"><sub>V18 (main) · Free · No account · Local-first · Cover: illustrative feature demo, not a live screenshot.</sub></p>
+<p align="center"><sub>V18 (main; article review check-ins) · Free · No account · Local-first · Cover: illustrative feature demo, not a live screenshot.</sub></p>
 
 ---
 
@@ -24,8 +24,12 @@ Reading Lab turns scattered passages, answer explanations and vocabulary notes i
 | Evidence-based review · 错题诊断 | 核对题目、答案、原文证据与错误机制 |
 | Cross-passage knowledge · 跨文章知识库 | 汇集词汇、同义替换、长难句和错题关联，回到文章来源 |
 | Training studio · 训练中心 | V18 同义替换回忆、语境配对识别、词汇释义回忆；可按到期、薄弱点等筛选 |
-| Learning analytics · 学习概览 | 文章档案、Passage 和日期筛选、有效成绩与用时分析 |
+| Learning analytics · 学习概览 | 文章档案、Passage 和日期筛选、有效成绩与用时分析；私人复盘备注与七天复盘打卡 |
 | Notebook & materials · 笔记与资料 | 集中管理标注、笔记及复习材料 |
+
+## Design case study | 设计案例
+
+[IELTS Learning Ecosystem — Reading Lab](https://github.com/wrrrrr030-hub/wrrrrr030-hub/blob/main/ielts-learning-ecosystem.md#reading-lab--evidence-to-active-recall) · [Verified release snapshot](https://github.com/wrrrrr030-hub/wrrrrr030-hub/blob/main/docs/release-audit-2026-12-26.md) — actual interface screenshot, interaction flow, design decisions and evaluation limits. The article archive, evidence and training remain available in the independently deployed application.
 
 ## Quick start | 快速上手
 
@@ -36,7 +40,7 @@ Reading Lab turns scattered passages, answer explanations and vocabulary notes i
 
 **Toolkit** — [示例 JSON](https://github.com/wrrrrr030-hub/wrrrrr030-hub/blob/main/reading-lab-example.json) · [AI 提示词](https://github.com/wrrrrr030-hub/wrrrrr030-hub/blob/main/reading-lab-prompt.txt) · [完整指南](https://github.com/wrrrrr030-hub/wrrrrr030-hub/blob/main/reading-lab-guide.md)
 
-工具包沿用 V16 的八段式导入协议；V18 训练界面以当前网站为准。示例为原创模拟材料，不代表正式试题或真实成绩。
+工具包沿用 V16 的八段式导入协议；V18 的训练、文章复盘备注、复盘打卡与历史记录以当前网站为准。示例为原创模拟材料，不代表正式试题或真实成绩。
 
 ## Design & engineering | 设计与实现
 
